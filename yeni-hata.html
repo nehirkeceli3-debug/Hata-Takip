@@ -1,0 +1,87 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KaliteTakip | Yeni Hata Ekle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="panel">
+
+    <aside class="yan-menu">
+        <h1>KaliteTakip</h1>
+
+        <nav>
+    <a href="ana-sayfa.html">Ana Sayfa</a>
+    <a href="hata-listesi.html">Hata Listesi</a>
+    <a href="yeni-hata.html" class="aktif">Yeni Hata Ekle</a>
+    <a href="test-senaryolari.html">Test Senaryoları</a>
+    <a href="test-calistirmalari.html">Test Çalıştırmaları</a>
+    <a href="raporlar.html">Raporlar</a>
+    <a href="ayarlar.html">Ayarlar</a>
+    <script src="oturum.js"></script>
+</nav>
+
+        <div class="kullanici-bilgisi">
+            <strong>Kullanıcı</strong>
+            <p>Standart Kullanıcı</p>
+        </div>
+    </aside>
+
+    <div class="icerik-alani">
+        <main>
+
+            <section class="hosgeldin">
+                <h2>Yeni Hata Kaydı</h2>
+                <p>Sisteme yeni bir yazılım hatası ekleyin.</p>
+            </section>
+
+            <section class="hata-formu">
+                <h2>Hata Bilgileri</h2>
+
+                <form id="hataFormu">
+
+                    <label for="hataBasligi">Hata Başlığı</label>
+                    <input type="text" id="hataBasligi"
+                           placeholder="Hata başlığını giriniz" required>
+
+                    <label for="hataAciklamasi">Hata Açıklaması</label>
+                    <textarea id="hataAciklamasi"
+                              placeholder="Hatayı detaylı açıklayınız"
+                              required></textarea>
+
+                    <label for="hataOnceligi">Öncelik</label>
+                    <select id="hataOnceligi" required>
+                        <option value="">Öncelik seçiniz</option>
+                        <option value="Yüksek">Yüksek</option>
+                        <option value="Orta">Orta</option>
+                        <option value="Düşük">Düşük</option>
+                    </select>
+
+                    <label for="hataDurumu">Durum</label>
+                    <select id="hataDurumu" required>
+                        <option value="Açık">Açık</option>
+                        <option value="İnceleniyor">İnceleniyor</option>
+                        <option value="Çözüldü">Çözüldü</option>
+                    </select>
+
+                    <label for="hataTarihi">Hata Tarihi</label>
+                    <input type="date" id="hataTarihi" required>
+
+                    <button type="submit">Hata Kaydını Oluştur</button>
+
+                </form>
+            </section>
+
+        </main>
+    </div>
+
+</div>
+
+<script src="yeni-hata.js"></script>
+</body>
+</html>
+```

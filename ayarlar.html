@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KaliteTakip | Ayarlar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="panel">
+
+    <aside class="yan-menu">
+        <h1>KaliteTakip</h1>
+
+        <nav>
+            <a href="ana-sayfa.html">Ana Sayfa</a>
+            <a href="hata-listesi.html">Hata Listesi</a>
+            <a href="yeni-hata.html">Yeni Hata Ekle</a>
+            <a href="test-senaryolari.html">Test Senaryoları</a>
+            <a href="test-calistirmalari.html">Test Çalıştırmaları</a>
+            <a href="raporlar.html">Raporlar</a>
+            <a href="ayarlar.html" class="aktif">Ayarlar</a>
+            <script src="oturum.js"></script>
+        </nav>
+
+        <div class="kullanici-bilgisi">
+            <strong>Kullanıcı</strong>
+            <p>Standart Kullanıcı</p>
+        </div>
+    </aside>
+
+    <div class="icerik-alani">
+        <main>
+
+            <section class="hosgeldin">
+                <h2>Uygulama Ayarları</h2>
+                <p>Profilinizi, uygulama tercihlerinizi ve verilerinizi yönetin.</p>
+            </section>
+
+            <!-- PROFİL AYARLARI -->
+            <section class="hata-tablosu">
+                <h2>Profil Bilgileri</h2>
+
+                <form id="profilFormu">
+
+                    <div class="form-grup">
+                        <label for="kullaniciAdi">Kullanıcı Adı</label>
+                        <input type="text" id="kullaniciAdi"
+                               placeholder="Kullanıcı adınız">
+                    </div>
+
+                    <div class="form-grup">
+                        <label for="gorunenAd">Görünen Ad</label>
+                        <input type="text" id="gorunenAd"
+                               placeholder="Adınız ve soyadınız">
+                    </div>
+
+                    <button type="submit">Profil Bilgilerini Kaydet</button>
+
+                </form>
+            </section>
+
+            <!-- GÖRÜNÜM AYARLARI -->
+            <section class="hata-tablosu">
+                <h2>Görünüm Tercihleri</h2>
+
+                <form id="gorunumFormu">
+
+                    <div class="form-grup">
+                        <label for="temaSecimi">Uygulama Teması</label>
+                        <select id="temaSecimi">
+                            <option value="acik">Açık Tema</option>
+                            <option value="koyu">Koyu Tema</option>
+                        </select>
+                    </div>
+
+                    <button type="submit">Görünüm Ayarlarını Kaydet</button>
+
+                </form>
+            </section>
+
+            <!-- GENEL AYARLAR -->
+            <section class="hata-tablosu">
+                <h2>Genel Tercihler</h2>
+
+                <form id="genelAyarFormu">
+
+                    <div class="form-grup">
+                        <label for="tarihFormati">Tarih Formatı</label>
+                        <select id="tarihFormati">
+                            <option value="tr">GG.AA.YYYY</option>
+                            <option value="iso">YYYY-AA-GG</option>
+                        </select>
+                    </div>
+
+                    <button type="submit">Genel Ayarları Kaydet</button>
+
+                </form>
+            </section>
+
+            <!-- VERİ YÖNETİMİ -->
+            <section class="hata-tablosu">
+                <h2>Veri Yönetimi</h2>
+
+                <p>Hata kayıtlarınızı, test senaryolarınızı ve test sonuçlarınızı yedekleyebilirsiniz.</p>
+
+                <div class="form-grup">
+                    <button type="button" id="verileriDisaAktar">
+                        Verileri Dışa Aktar
+                    </button>
+                </div>
+
+                <div class="form-grup">
+                    <label for="yedekDosyasi">Yedek Dosyasından Geri Yükle</label>
+                    <input type="file" id="yedekDosyasi" accept=".json,application/json">
+                    <button type="button" id="verileriIceAktar">
+                        Yedeği Geri Yükle
+                    </button>
+                </div>
+
+            </section>
+
+            <p id="ayarMesaji" role="status" aria-live="polite"></p>
+
+        </main>
+    </div>
+
+</div>
+
+<script src="ayarlar.js"></script>
+
+</body>
+</html>

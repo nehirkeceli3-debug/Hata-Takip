@@ -1,7 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KaliteTakip | Ana Sayfa</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -15,11 +17,12 @@
         <nav>
             <a href="ana-sayfa.html" class="aktif">Ana Sayfa</a>
             <a href="hata-listesi.html">Hata Listesi</a>
-            <a href="#">Yeni Hata Ekle</a>
-            <a href="#">Test Senaryoları</a>
-            <a href="#">Test Çalıştırmaları</a>
-            <a href="#">Raporlar</a>
-            <a href="#">Ayarlar</a>
+            <a href="yeni-hata.html">Yeni Hata Ekle</a>
+            <a href="test-senaryolari.html">Test Senaryoları</a>
+            <a href="test-calistirmalari.html">Test Çalıştırmaları</a>
+            <a href="raporlar.html">Raporlar</a>
+            <a href="ayarlar.html">Ayarlar</a>
+            <script src="oturum.js"></script>
         </nav>
 
         <div class="kullanici-bilgisi">
@@ -30,98 +33,129 @@
 
     <div class="icerik-alani">
         <main>
+
             <section class="hosgeldin">
                 <h2>Hata Takip ve Test Yönetim Sistemi</h2>
                 <p>Yazılım hatalarını takip edin ve test süreçlerini yönetin.</p>
             </section>
 
+            <!-- HATA İSTATİSTİKLERİ -->
             <section class="istatistikler">
+
                 <div class="istatistik-karti">
-                    <h3>Toplam Hata</h3>
+                    <div class="kart-ust">
+                        <h3>Toplam Hata</h3>
+                        <span class="kart-ikon mavi">!</span>
+                    </div>
                     <p id="toplamHata">0</p>
+                    <small>Kayıtlı tüm hatalar</small>
                 </div>
 
                 <div class="istatistik-karti">
-                    <h3>Çözülen Hatalar</h3>
+                    <div class="kart-ust">
+                        <h3>Çözülen Hatalar</h3>
+                        <span class="kart-ikon yesil">✓</span>
+                    </div>
                     <p id="cozulenHata">0</p>
+                    <small>Başarıyla tamamlananlar</small>
                 </div>
 
                 <div class="istatistik-karti">
-                    <h3>Bekleyen Hatalar</h3>
+                    <div class="kart-ust">
+                        <h3>Bekleyen Hatalar</h3>
+                        <span class="kart-ikon turuncu">◷</span>
+                    </div>
                     <p id="bekleyenHata">0</p>
+                    <small>İşlem bekleyen kayıtlar</small>
                 </div>
+
             </section>
+
+            <!-- SON EKLENEN HATALAR -->
             <section class="hata-tablosu">
-    <h2>Son Eklenen Hatalar</h2>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Hata No</th>
-                <th>Hata Başlığı</th>
-                <th>Öncelik</th>
-                <th>Durum</th>
-            </tr>
-        </thead>
+                <h2>Son Eklenen Hatalar</h2>
 
-        <tbody>
-            <tr>
-                <td>HT-001</td>
-                <td>Giriş ekranı doğrulama hatası</td>
-                <td>Yüksek</td>
-                <td>Açık</td>
-            </tr>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Hata No</th>
+                            <th>Hata Başlığı</th>
+                            <th>Öncelik</th>
+                            <th>Durum</th>
+                        </tr>
+                    </thead>
 
-            <tr>
-                <td>HT-002</td>
-                <td>Rapor ekranında veri eksikliği</td>
-                <td>Orta</td>
-                <td>İnceleniyor</td>
-            </tr>
+                    <tbody id="sonHatalarTablosu"></tbody>
+                </table>
 
-            <tr>
-                <td>HT-003</td>
-                <td>Test sonucu yanlış görüntüleniyor</td>
-                <td>Düşük</td>
-                <td>Çözüldü</td>
-            </tr>
-        </tbody>
-    </table>
-</section>
-<section class="test-sonuclari">
-    <h2>Test Sonuçları</h2>
+            </section>
 
-    <div class="test-kartlari">
-        <div class="test-karti">
-            <h3>Toplam Test</h3>
-            <p>24</p>
-        </div>
+            <!-- TEST SONUÇLARI -->
+            <section class="test-sonuclari">
 
-        <div class="test-karti">
-            <h3>Başarılı</h3>
-            <p>18</p>
-        </div>
+                <h2>Test Sonuçları</h2>
 
-        <div class="test-karti">
-            <h3>Başarısız</h3>
-            <p>6</p>
-        </div>
-        <div class="test-basari">
-    <div class="basari-baslik">
-        <h3>Test Başarı Oranı</h3>
-        <strong id="basariOrani">%75</strong>
-    </div>
+                <div class="test-kartlari">
 
-    <div class="basari-cizgisi">
-        <div class="basari-doluluk"></div>
-    </div>
-</div>
-    </div>
-</section>
+                    <div class="test-karti">
+                        <h3>Toplam Test</h3>
+                        <p id="toplamTest">0</p>
+                    </div>
+
+                    <div class="test-karti">
+                        <h3>Başarılı</h3>
+                        <p id="basariliTest">0</p>
+                    </div>
+
+                    <div class="test-karti">
+                        <h3>Başarısız</h3>
+                        <p id="basarisizTest">0</p>
+                    </div>
+
+                    <div class="test-basari">
+
+                        <div class="basari-baslik">
+                            <h3>Test Başarı Oranı</h3>
+                            <strong id="basariOrani">%0</strong>
+                        </div>
+
+                        <div class="grafik-alani">
+
+                            <div class="basari-donut" id="testBasariDonut">
+                                <span id="donutTestOrani">%0</span>
+                            </div>
+
+                            <div class="grafik-aciklama">
+
+                                <div>
+                                    <span class="renk-noktasi basarili"></span>
+                                    <strong id="basariliTestAciklama">0 Başarılı Test</strong>
+                                </div>
+
+                                <div>
+                                    <span class="renk-noktasi basarisiz"></span>
+                                    <strong id="basarisizTestAciklama">0 Başarısız Test</strong>
+                                </div>
+
+                                <p id="toplamTestAciklama">Toplam 0 test sonucu</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
         </main>
     </div>
 
 </div>
+
 <script src="ana-sayfa.js"></script>
+
 </body>
 </html>

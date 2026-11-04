@@ -1,88 +1,144 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KaliteTakip | Hata Listesi</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="icerik-alani">
-    <h1>Hata Listesi</h1>
-   
-<p>Sistemde kayıtlı hataları buradan takip edebilirsiniz.</p>
 
-<div class="arama-alani">
-    <input
-        type="text"
-        id="hataArama"
-        placeholder="Hata başlığı ara..."
-    >
+<div class="panel">
+
+    <aside class="yan-menu">
+        <h1>KaliteTakip</h1>
+
+        <nav>
+            <a href="ana-sayfa.html">Ana Sayfa</a>
+            <a href="hata-listesi.html" class="aktif">Hata Listesi</a>
+            <a href="yeni-hata.html">Yeni Hata Ekle</a>
+            <a href="test-senaryolari.html">Test Senaryoları</a>
+            <a href="test-calistirmalari.html">Test Çalıştırmaları</a>
+            <a href="raporlar.html">Raporlar</a>
+            <a href="ayarlar.html">Ayarlar</a>
+            <script src="oturum.js"></script>
+        </nav>
+
+        <div class="kullanici-bilgisi">
+            <strong>Kullanıcı</strong>
+            <p>Standart Kullanıcı</p>
+        </div>
+    </aside>
+
+    <div class="icerik-alani">
+        <main>
+
+            <section class="hosgeldin">
+                <h2>Hata Yönetimi</h2>
+                <p>Sistemde kayıtlı hataları görüntüleyin, filtreleyin ve yönetin.</p>
+            </section>
+
+            <section class="hata-liste-panel">
+
+                <div class="liste-ust">
+                    <div>
+                        <h2>Kayıtlı Hatalar</h2>
+                        <p>Hata kayıtlarınızı buradan takip edebilirsiniz.</p>
+                    </div>
+
+                    <a href="yeni-hata.html" class="yeni-hata-butonu">
+                        + Yeni Hata Ekle
+                    </a>
+                </div>
+
+                <div class="liste-filtreleri">
+                    <div class="arama-alani">
+                        <input
+                            type="text"
+                            id="hataArama"
+                            placeholder="Hata başlığı ara..."
+                        >
+                    </div>
+
+                    <div class="filtre-alani">
+                        <label for="oncelikFiltresi">Öncelik</label>
+
+                        <select id="oncelikFiltresi">
+                            <option value="tum">Tüm Öncelikler</option>
+                            <option value="Yüksek">Yüksek</option>
+                            <option value="Orta">Orta</option>
+                            <option value="Düşük">Düşük</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p id="sonucMesaji" style="display: none;">
+                    Aradığınız kriterlere uygun hata bulunamadı.
+                </p>
+
+                <div class="tablo-kaydirma">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Hata ID</th>
+                                <th>Hata Başlığı</th>
+                                <th>Öncelik</th>
+                                <th>Durum</th>
+                                <th>Tarih</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="hataTabloGovdesi"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <section id="hataDetayi" class="hata-detayi" style="display: none;">
+                <h2>Hata Detayları</h2>
+                <p id="detayBaslik"></p>
+                <p id="detayAciklama"></p>
+                <p id="detayOncelik"></p>
+                <p id="detayDurum"></p>
+                <p id="detayTarih"></p>
+            </section>
+
+            <section id="hataDuzenleme" style="display: none;">
+                <h2>Hata Düzenle</h2>
+
+                <label for="duzenleBaslik">Hata Başlığı</label>
+                <input type="text" id="duzenleBaslik">
+
+                <label for="duzenleAciklama">Hata Açıklaması</label>
+                <textarea id="duzenleAciklama" rows="4"></textarea>
+
+                <label for="duzenleOncelik">Öncelik</label>
+                <select id="duzenleOncelik">
+                    <option value="Yüksek">Yüksek</option>
+                    <option value="Orta">Orta</option>
+                    <option value="Düşük">Düşük</option>
+                </select>
+
+                <label for="duzenleDurum">Durum</label>
+                <select id="duzenleDurum">
+                    <option value="Açık">Açık</option>
+                    <option value="İnceleniyor">İnceleniyor</option>
+                    <option value="Çözüldü">Çözüldü</option>
+                </select>
+
+                <button type="button" id="kaydetButonu">
+                    Değişiklikleri Kaydet
+                </button>
+            </section>
+
+        </main>
+    </div>
+
 </div>
 
-<div class="filtre-alani">
-    <label for="oncelikFiltresi">Önceliğe göre filtrele:</label>
-
-    <select id="oncelikFiltresi">
-        <option value="tum">Tüm Öncelikler</option>
-        <option value="Yüksek">Yüksek</option>
-        <option value="Orta">Orta</option>
-        <option value="Düşük">Düşük</option>
-    </select>
-</div>
-
-<p id="sonucMesaji" style="display: none;">
-    Aradığınız kriterlere uygun hata bulunamadı.
-</p>
-    <table>
-    <thead>
-        <tr>
-            <th>Hata ID</th>
-            <th>Hata Başlığı</th>
-            <th>Öncelik</th>
-            <th>Durum</th>
-            <th>Tarih</th>
-            <th>İşlemler</th>
-        </tr>
-    </thead>
-    <tbody>
-<tr>
-    <td>HT-001</td>
-    <td>Giriş ekranında hata veriyor</td>
-    <td><span class="oncelik yuksek">Yüksek</span></td>
-    <td><span class="durum acik">Açık</span></td>
-    <td>26.10.2026</td>
-    <td>
-    <a href="#" class="detay-baglantisi">Detay</a>
-</td>
-</tr>
-<tr>
-    <td>HT-002</td>
-    <td>Veri kaydetme sorunu</td>
-    <td><span class="oncelik orta">Orta</span></td>
-<td><span class="durum inceleniyor">İnceleniyor</span></td>  
-  <td>25.10.2026</td>
-</tr>
-
-<tr>
-    <td>HT-003</td>
-    <td>Rapor oluşturma hatası</td>
-    <td><span class="oncelik dusuk">Düşük</span></td>
-<td><span class="durum cozuldu">Çözüldü</span></td>    <td>24.10.2026</td>
-</tr>
 <script src="hata-listesi.js"></script>
-    </tbody>
-</table>
 
-<div id="hataDetayi" class="hata-detayi" style="display: none;">
-    <h2>Hata Detayları</h2>
-    <p id="detayBaslik"></p>
-    <p id="detayOncelik"></p>
-    <p id="detayDurum"></p>
-    <p id="detayTarih"></p>
-</div>
-
-    </tbody>
-</table>
-</main>
 </body>
 </html>

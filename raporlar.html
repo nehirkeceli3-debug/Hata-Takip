@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KaliteTakip | Raporlar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="panel">
+
+    <aside class="yan-menu">
+        <h1>KaliteTakip</h1>
+
+        <nav>
+            <a href="ana-sayfa.html">Ana Sayfa</a>
+            <a href="hata-listesi.html">Hata Listesi</a>
+            <a href="yeni-hata.html">Yeni Hata Ekle</a>
+            <a href="test-senaryolari.html">Test Senaryoları</a>
+            <a href="test-calistirmalari.html">Test Çalıştırmaları</a>
+            <a href="raporlar.html" class="aktif">Raporlar</a>
+            <a href="ayarlar.html">Ayarlar</a>
+            <script src="oturum.js"></script>
+        </nav>
+
+        <div class="kullanici-bilgisi">
+            <strong>Kullanıcı</strong>
+            <p>Standart Kullanıcı</p>
+        </div>
+    </aside>
+
+    <div class="icerik-alani">
+        <main>
+
+            <section class="hosgeldin">
+                <h2>Kalite Raporları</h2>
+                <p>Hata kayıtları ve test çalışmalarının genel kalite analizi.</p>
+            </section>
+
+            <section class="rapor-ozet">
+                <div class="rapor-kart">
+                    <span>Toplam Hata</span>
+                    <strong id="raporToplamHata">0</strong>
+                    <small>Kayıtlı hata sayısı</small>
+                </div>
+
+                <div class="rapor-kart">
+                    <span>Çözülen Hata</span>
+                    <strong id="raporCozulenHata">0</strong>
+                    <small>Çözüm durumundaki kayıtlar</small>
+                </div>
+
+                <div class="rapor-kart">
+                    <span>Bekleyen Hata</span>
+                    <strong id="raporBekleyenHata">0</strong>
+                    <small>Henüz çözülmemiş kayıtlar</small>
+                </div>
+
+                <div class="rapor-kart">
+                    <span>Test Başarı Oranı</span>
+                    <strong id="raporTestOrani">%0</strong>
+                    <small>Gerçek test sonuçlarına göre</small>
+                </div>
+            </section>
+
+            <section class="rapor-grafik-grid">
+
+                <div class="rapor-panel">
+                    <h2>Test Başarı Analizi</h2>
+
+                    <div class="rapor-donut-alani">
+                        <div id="raporDonut" class="rapor-donut">
+                            <span id="raporDonutYazi">%0</span>
+                        </div>
+
+                        <div class="rapor-legend">
+                            <p>
+                                <i class="legend-nokta yesil"></i>
+                                Başarılı:
+                                <strong id="raporBasarili">0</strong>
+                            </p>
+
+                            <p>
+                                <i class="legend-nokta kirmizi"></i>
+                                Başarısız:
+                                <strong id="raporBasarisiz">0</strong>
+                            </p>
+
+                            <p>
+                                <i class="legend-nokta gri"></i>
+                                Toplam:
+                                <strong id="raporToplamTest">0</strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rapor-panel">
+                    <h2>Öncelik Dağılımı</h2>
+
+                    <div class="oncelik-rapor">
+                        <div class="oncelik-satiri">
+                            <span>Yüksek</span>
+                            <div class="rapor-cubuk">
+                                <div id="yuksekCubuk" class="cubuk yuksek-cubuk"></div>
+                            </div>
+                            <strong id="yuksekSayi">0</strong>
+                        </div>
+
+                        <div class="oncelik-satiri">
+                            <span>Orta</span>
+                            <div class="rapor-cubuk">
+                                <div id="ortaCubuk" class="cubuk orta-cubuk"></div>
+                            </div>
+                            <strong id="ortaSayi">0</strong>
+                        </div>
+
+                        <div class="oncelik-satiri">
+                            <span>Düşük</span>
+                            <div class="rapor-cubuk">
+                                <div id="dusukCubuk" class="cubuk dusuk-cubuk"></div>
+                            </div>
+                            <strong id="dusukSayi">0</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="rapor-panel kalite-panel">
+                <h2>Genel Kalite Değerlendirmesi</h2>
+                <p id="kaliteDegerlendirmesi">
+                    Henüz değerlendirme yapılabilecek yeterli kayıt bulunmuyor.
+                </p>
+            </section>
+
+            <section class="rapor-panel">
+                <h2>Son Test Çalıştırmaları</h2>
+
+                <div class="tablo-kaydirma">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Test ID</th>
+                                <th>Test Adı</th>
+                                <th>Sonuç</th>
+                                <th>Tarih</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="raporTestTablosu"></tbody>
+                    </table>
+                </div>
+
+                <p id="raporBosMesaj">
+                    Henüz test çalıştırması kaydı bulunmuyor.
+                </p>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<script src="raporlar.js"></script>
+</body>
+</html>

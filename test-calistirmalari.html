@@ -1,0 +1,114 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KaliteTakip | Test Çalıştırmaları</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="panel">
+
+    <aside class="yan-menu">
+        <h1>KaliteTakip</h1>
+
+        <nav>
+            <a href="ana-sayfa.html">Ana Sayfa</a>
+            <a href="hata-listesi.html">Hata Listesi</a>
+            <a href="yeni-hata.html">Yeni Hata Ekle</a>
+            <a href="test-senaryolari.html">Test Senaryoları</a>
+            <a href="test-calistirmalari.html" class="aktif">Test Çalıştırmaları</a>
+            <a href="raporlar.html">Raporlar</a>
+            <a href="ayarlar.html">Ayarlar</a>
+            <script src="oturum.js"></script>
+        </nav>
+
+        <div class="kullanici-bilgisi">
+            <strong>Kullanıcı</strong>
+            <p>Standart Kullanıcı</p>
+        </div>
+    </aside>
+
+    <div class="icerik-alani">
+        <main>
+
+            <section class="hosgeldin">
+                <h2>Test Çalıştırmaları</h2>
+                <p>Test senaryolarınızı çalıştırın ve sonuçlarını kaydedin.</p>
+            </section>
+
+            <section class="hata-tablosu">
+                <h2>Yeni Test Çalıştır</h2>
+
+                <form id="calistirmaFormu">
+
+                    <div class="form-grup">
+                        <label for="testSecimi">Test Senaryosu</label>
+                        <select id="testSecimi" required>
+    <option value="">Test senaryosu seçin</option>
+    
+</select>
+                    </div>
+
+                    <div class="form-grup">
+                        <label for="testSonucu">Test Sonucu</label>
+                        <select id="testSonucu" required>
+                            <option value="">Sonuç seçin</option>
+                            <option value="Başarılı">Başarılı</option>
+                            <option value="Başarısız">Başarısız</option>
+                        </select>
+                    </div>
+
+                    <div class="form-grup">
+                        <label for="calistirmaNotu">Test Notu</label>
+                        <textarea
+                            id="calistirmaNotu"
+                            rows="4"
+                            placeholder="Test sırasında gözlemlediğiniz durumları yazın..."
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="yeni-hata-butonu">
+                        Test Sonucunu Kaydet
+                    </button>
+
+                </form>
+            </section>
+
+            <section class="hata-tablosu">
+                <h2>Test Çalıştırma Geçmişi</h2>
+
+                <p id="calistirmaMesaji">
+                    Henüz test çalıştırması bulunmuyor.
+                </p>
+
+                <div class="tablo-kapsayici">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Test No</th>
+                                <th>Test Adı</th>
+                                <th>Sonuç</th>
+                                <th>Not</th>
+                                <th>Tarih</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="calistirmaTablosu"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+</div>
+
+<script src="test-calistirmalari.js"></script>
+
+</body>
+</html>
+```

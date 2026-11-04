@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KaliteTakip | Test Senaryoları</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="panel">
+
+    <aside class="yan-menu">
+        <h1>KaliteTakip</h1>
+
+        <nav>
+            <a href="ana-sayfa.html">Ana Sayfa</a>
+            <a href="hata-listesi.html">Hata Listesi</a>
+            <a href="yeni-hata.html">Yeni Hata Ekle</a>
+            <a href="test-senaryolari.html" class="aktif">Test Senaryoları</a>
+            <a href="test-calistirmalari.html">Test Çalıştırmaları</a>
+            <a href="raporlar.html">Raporlar</a>
+            <a href="ayarlar.html">Ayarlar</a>
+            <script src="oturum.js"></script>
+        </nav>
+
+        <div class="kullanici-bilgisi">
+            <strong>Kullanıcı</strong>
+            <p>Standart Kullanıcı</p>
+        </div>
+    </aside>
+
+    <div class="icerik-alani">
+        <main>
+
+            <section class="hosgeldin">
+                <h2>Test Senaryoları</h2>
+                <p>Test senaryolarınızı oluşturun ve kayıtlarınızı yönetin.</p>
+            </section>
+
+            <section class="hata-tablosu">
+                <h2>Yeni Test Senaryosu Oluştur</h2>
+
+                <form id="testFormu">
+
+                    <div class="form-grup">
+                        <label for="testAdi">Test Adı</label>
+                        <input
+                            type="text"
+                            id="testAdi"
+                            placeholder="Örn: Kullanıcı giriş testi"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-grup">
+                        <label for="testAciklamasi">Test Açıklaması</label>
+                        <textarea
+                            id="testAciklamasi"
+                            rows="3"
+                            placeholder="Testin amacını açıklayın..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="form-grup">
+                        <label for="testAdimlari">Test Adımları</label>
+                        <textarea
+                            id="testAdimlari"
+                            rows="5"
+                            placeholder="1. Giriş sayfasını açın.&#10;2. Kullanıcı bilgilerini girin.&#10;3. Giriş butonuna tıklayın."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="form-grup">
+                        <label for="beklenenSonuc">Beklenen Sonuç</label>
+                        <textarea
+                            id="beklenenSonuc"
+                            rows="3"
+                            placeholder="Test başarılı olduğunda ne olması gerekiyor?"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="yeni-hata-butonu">
+                        Test Senaryosunu Kaydet
+                    </button>
+
+                </form>
+            </section>
+
+            <section class="hata-tablosu">
+                <h2>Kayıtlı Test Senaryoları</h2>
+
+                <p id="testSonucMesaji">Henüz kayıtlı test senaryosu bulunmuyor.</p>
+
+                <div class="tablo-kapsayici">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Test No</th>
+                                <th>Test Adı</th>
+                                <th>Açıklama</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="testSenaryolariTablosu">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="hata-tablosu" id="testDetayAlani" style="display:none;">
+                <h2>Test Senaryosu Detayı</h2>
+                <p id="detayTestAdi"></p>
+                <p id="detayTestAciklamasi"></p>
+                <p id="detayTestAdimlari"></p>
+                <p id="detayBeklenenSonuc"></p>
+            </section>
+
+        </main>
+    </div>
+
+</div>
+
+<script src="test-senaryolari.js"></script>
+
+</body>
+</html>
