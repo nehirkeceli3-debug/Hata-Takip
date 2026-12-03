@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const durumAlani = document.getElementById("hataDurumu");
     const tarihAlani = document.getElementById("hataTarihi");
 
-    // Hata kayıtlarını güvenli şekilde oku
+ 
     function hatalariOku() {
         try {
             const veriler = JSON.parse(
@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Benzersiz hata numarası oluştur
+   
     function yeniHataID(hatalar) {
         const sayilar = hatalar
             .map(hata => {
@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return "H-" + (enBuyuk + 1);
     }
 
-    // Form gönderimi
+   
     form.addEventListener("submit", function (event) {
         event.preventDefault();
 
@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const durum = durumAlani.value;
         const tarih = tarihAlani.value;
 
-        // Zorunlu alan kontrolü
+      
         if (!baslik || !aciklama || !oncelik || !durum || !tarih) {
             alert("Lütfen tüm alanları doldurun.");
             return;

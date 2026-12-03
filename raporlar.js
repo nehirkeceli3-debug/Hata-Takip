@@ -1,7 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Verileri güvenli şekilde oku
+    
     function kayitlariOku(anahtar) {
         try {
             const veri = JSON.parse(localStorage.getItem(anahtar) || "[]");
@@ -15,27 +15,27 @@ document.addEventListener("DOMContentLoaded", function () {
     const hatalar = kayitlariOku("hatalar");
     const testler = kayitlariOku("testCalistirmalari");
 
-    // Sayfadaki alanları güncelle
+    
     function alanGuncelle(id, deger) {
         const alan = document.getElementById(id);
         if (alan) alan.textContent = deger;
     }
 
-    // Metinleri karşılaştırmaya uygun hâle getir
+  
     function duzenle(metin) {
         return String(metin || "")
             .trim()
             .toLocaleLowerCase("tr-TR");
     }
 
-    // Test sonucunu belirle
+   
     function sonucuDuzenle(test) {
         return duzenle(
             test.sonuc || test.testSonucu || test.durum
         );
     }
 
-    // Tarihi sıralama için dönüştür
+   
     function tarihDegeri(tarih) {
         if (!tarih) return 0;
 
@@ -44,7 +44,6 @@ document.addEventListener("DOMContentLoaded", function () {
         return Number.isNaN(deger) ? 0 : deger;
     }
 
-    // HATA İSTATİSTİKLERİ
     const toplamHata = hatalar.length;
 
     const cozulenHata = hatalar.filter(hata => {
@@ -60,7 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
     alanGuncelle("raporCozulenHata", cozulenHata);
     alanGuncelle("raporBekleyenHata", bekleyenHata);
 
-    // TEST İSTATİSTİKLERİ
+    
     const basariliTestler = testler.filter(test => {
         const sonuc = sonucuDuzenle(test);
 
@@ -87,7 +86,7 @@ document.addEventListener("DOMContentLoaded", function () {
     alanGuncelle("raporToplamTest", toplamTest);
     alanGuncelle("raporDonutYazi", "%" + testOrani);
 
-    // DONUT GRAFİĞİ
+  
     const donut = document.getElementById("raporDonut");
 
     if (donut) {
@@ -103,7 +102,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // ÖNCELİK DAĞILIMI
+
     function oncelikSayisi(oncelik) {
         return hatalar.filter(hata =>
             duzenle(hata.oncelik) === duzenle(oncelik)
@@ -133,7 +132,7 @@ document.addEventListener("DOMContentLoaded", function () {
     cubukGuncelle("ortaCubuk", orta);
     cubukGuncelle("dusukCubuk", dusuk);
 
-    // GENEL KALİTE DEĞERLENDİRMESİ
+    
     const degerlendirme =
         document.getElementById("kaliteDegerlendirmesi");
 
@@ -170,7 +169,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // SON TEST ÇALIŞTIRMALARI
+    
     const tablo = document.getElementById("raporTestTablosu");
     const bosMesaj = document.getElementById("raporBosMesaj");
 

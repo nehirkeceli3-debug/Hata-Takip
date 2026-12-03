@@ -1,7 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // LocalStorage verilerini güvenli şekilde oku
+    
     function kayitlariOku(anahtar) {
         try {
             const veri = JSON.parse(localStorage.getItem(anahtar) || "[]");
@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Hata kayıtları
+    
     const hatalar = kayitlariOku("hatalar");
 
     const toplamHata = hatalar.length;
@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const bekleyenHata = toplamHata - cozulenHata;
 
-    // Hata kartlarını güncelle
+    
     const toplamHataAlani = document.getElementById("toplamHata");
     const cozulenHataAlani = document.getElementById("cozulenHata");
     const bekleyenHataAlani = document.getElementById("bekleyenHata");
@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (cozulenHataAlani) cozulenHataAlani.textContent = cozulenHata;
     if (bekleyenHataAlani) bekleyenHataAlani.textContent = bekleyenHata;
 
-    // Son eklenen hataları göster
+   
     const hataTablosu = document.getElementById("sonHatalarTablosu");
 
     if (hataTablosu) {
@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Test çalıştırmalarını oku
+    
     const testler = kayitlariOku("testCalistirmalari");
 
     function sonucuDuzenle(test) {
@@ -107,7 +107,6 @@ document.addEventListener("DOMContentLoaded", function () {
         ? Math.round((basariliTest / toplamTest) * 100)
         : 0;
 
-    // Test kartlarını güncelle
     const toplamTestAlani = document.getElementById("toplamTest");
     const basariliTestAlani = document.getElementById("basariliTest");
     const basarisizTestAlani = document.getElementById("basarisizTest");
@@ -116,14 +115,13 @@ document.addEventListener("DOMContentLoaded", function () {
     if (basariliTestAlani) basariliTestAlani.textContent = basariliTest;
     if (basarisizTestAlani) basarisizTestAlani.textContent = basarisizTest;
 
-    // Başarı oranı
     const oranAlani = document.getElementById("basariOrani");
 
     if (oranAlani) {
         oranAlani.textContent = "%" + testOrani;
     }
 
-    // Donut grafik
+    
     const donut = document.getElementById("testBasariDonut");
     const donutYazi = document.getElementById("donutTestOrani");
 
@@ -136,7 +134,7 @@ document.addEventListener("DOMContentLoaded", function () {
         donutYazi.textContent = "%" + testOrani;
     }
 
-    // Grafik açıklamaları
+
     const basariliAciklama =
         document.getElementById("basariliTestAciklama");
 

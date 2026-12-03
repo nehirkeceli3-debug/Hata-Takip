@@ -11,7 +11,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const mesaj = document.getElementById("testSonucMesaji");
     const detayAlani = document.getElementById("testDetayAlani");
 
-    // Kayıtları güvenli şekilde oku
     function testleriOku() {
         try {
             const veri = JSON.parse(
@@ -27,7 +26,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let testler = testleriOku();
 
-    // Kayıtları sakla
+  
     function testleriKaydet() {
         localStorage.setItem(
             "testSenaryolari",
@@ -35,7 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 
-    // Testleri tabloya aktar
+   
     function tabloyuGoster() {
 
         tablo.innerHTML = "";
@@ -65,7 +64,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const islemHucre = document.createElement("td");
 
-            // Detay butonu
+           
             const detayButonu = document.createElement("button");
             detayButonu.type = "button";
             detayButonu.textContent = "Detay";
@@ -75,7 +74,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 detayGoster(test.id);
             });
 
-            // Sil butonu
+            
             const silButonu = document.createElement("button");
             silButonu.type = "button";
             silButonu.textContent = "Sil";
@@ -98,7 +97,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Test detaylarını göster
+    
     function detayGoster(id) {
 
         const test = testler.find(function (kayit) {
@@ -127,7 +126,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Test senaryosunu sil
+
     function testSil(id) {
 
         const onay = confirm(
@@ -146,7 +145,7 @@ document.addEventListener("DOMContentLoaded", function () {
         alert("Test senaryosu başarıyla silindi.");
     }
 
-    // Yeni test senaryosu oluştur
+    
     form.addEventListener("submit", function (event) {
 
         event.preventDefault();
@@ -183,7 +182,6 @@ document.addEventListener("DOMContentLoaded", function () {
         alert("Test senaryosu başarıyla kaydedildi!");
     });
 
-    // İlk açılış
     tabloyuGoster();
 
 });

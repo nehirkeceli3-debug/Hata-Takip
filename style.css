@@ -1,7 +1,5 @@
 
-/* =========================================================
-   KALİTETAKİP — MODERN SAAS DESIGN SYSTEM
-   ========================================================= */
+
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
@@ -82,7 +80,6 @@ a {
     text-decoration: none;
 }
 
-/* GENEL PANEL YAPISI */
 
 .panel {
     min-height: 100vh;
@@ -195,7 +192,7 @@ a {
     margin: 0;
 }
 
-/* İSTATİSTİK KARTLARI */
+
 
 .istatistikler {
     display: grid;
@@ -273,7 +270,7 @@ a {
     font-size: 12px;
 }
 
-/* İÇERİK KARTLARI VE TABLOLAR */
+
 
 .hata-tablosu,
 .test-sonuclari,
@@ -355,7 +352,7 @@ tbody tr:last-child td {
     border-bottom: 0;
 }
 
-/* DURUM VE ÖNCELİK ETİKETLERİ */
+
 
 .basarili,
 .durum-cozuldu {
@@ -405,7 +402,7 @@ tbody tr:last-child td {
     font-weight: 700;
 }
 
-/* FORM ELEMANLARI */
+
 
 .form-grup {
     display: flex;
@@ -504,7 +501,7 @@ button:disabled {
     max-width: 220px;
 }
 
-/* HATA LİSTESİ VE DETAY */
+
 
 .liste-ust {
     display: flex;
@@ -529,7 +526,7 @@ button:disabled {
     margin-top: 20px;
 }
 
-/* TEST KARTLARI */
+
 
 .test-kartlari {
     display: grid;
@@ -554,7 +551,6 @@ button:disabled {
     margin: 0;
 }
 
-/* GRAFİKLER */
 
 .grafik-alani {
     display: flex;
@@ -614,7 +610,7 @@ button:disabled {
     background: var(--green);
 }
 
-/* RAPORLAR */
+
 
 .rapor-ozet {
     display: grid;
@@ -661,7 +657,7 @@ button:disabled {
     background: var(--primary);
 }
 
-/* GİRİŞ VE KAYIT SAYFALARI */
+
 
 .giris-sayfasi {
     min-height: 100vh;
@@ -752,7 +748,7 @@ button:disabled {
     padding-bottom: 30px;
 }
 
-/* AYARLAR */
+
 
 #profilFormu,
 #gorunumFormu,
@@ -773,7 +769,7 @@ button:disabled {
     max-width: 100%;
 }
 
-/* GENEL YARDIMCI SINIFLAR */
+
 
 hr {
     border: 0;
@@ -790,7 +786,6 @@ small {
     color: var(--primary);
 }
 
-/* RESPONSIVE */
 
 @media (max-width: 1100px) {
     .icerik-alani {

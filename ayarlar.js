@@ -41,7 +41,6 @@ document.addEventListener("DOMContentLoaded", () => {
         mesajGoster("Profil bilgileriniz kaydedildi.");
     });
 
-    // Görünüm ayarları
     const temaSecimi = document.getElementById("temaSecimi");
     const kayitliTema = localStorage.getItem("kaliteTakipTema") || "acik";
 
@@ -60,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
         mesajGoster("Görünüm tercihleriniz kaydedildi.");
     });
 
-    // Genel ayarlar
+   
     const tarihFormati = document.getElementById("tarihFormati");
     tarihFormati.value = localStorage.getItem("kaliteTakipTarihFormati") || "tr";
 
@@ -71,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
         mesajGoster("Genel ayarlarınız kaydedildi.");
     });
 
-    // Veri dışa aktarma
+   
     document.getElementById("verileriDisaAktar").addEventListener("click", () => {
         const yedek = {
             uygulama: "KaliteTakip",
@@ -101,7 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
         mesajGoster("Verileriniz yedek dosyası olarak indirildi.");
     });
 
-    // Veri geri yükleme
+   
     document.getElementById("verileriIceAktar").addEventListener("click", async () => {
         const dosyaInput = document.getElementById("yedekDosyasi");
         const dosya = dosyaInput.files[0];

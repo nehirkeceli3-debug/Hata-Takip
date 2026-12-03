@@ -13,7 +13,6 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    // LocalStorage verilerini güvenli oku
     function kayitlariOku(anahtar) {
         try {
             const veri = JSON.parse(localStorage.getItem(anahtar) || "[]");
@@ -26,7 +25,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let calistirmalar = kayitlariOku("testCalistirmalari");
 
-    // Verileri kaydet
+   
     function calistirmalariKaydet() {
         try {
             localStorage.setItem(
@@ -41,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Kayıtlı test senaryolarını getir
+   
     function testleriGetir() {
         const testler = kayitlariOku("testSenaryolari");
 
@@ -71,7 +70,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Test geçmişini oluştur
     function gecmisiGoster() {
         tablo.innerHTML = "";
 
@@ -113,7 +111,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 satir.appendChild(hucre);
             });
 
-            // Silme işlemi
+        
             const islemHucre = document.createElement("td");
             const silButonu = document.createElement("button");
 
@@ -132,7 +130,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Yeni test çalıştırmasını kaydet
+  
     form.addEventListener("submit", function (event) {
         event.preventDefault();
 
@@ -177,7 +175,6 @@ document.addEventListener("DOMContentLoaded", function () {
         alert("Test çalıştırması başarıyla kaydedildi!");
     });
 
-    // Test çalıştırmasını sil
     function kayitSil(id) {
         const onay = confirm(
             "Bu test çalıştırma kaydını silmek istediğinize emin misiniz?"
@@ -199,7 +196,7 @@ document.addEventListener("DOMContentLoaded", function () {
         gecmisiGoster();
     }
 
-    // Sayfa ilk açıldığında
+    
     testleriGetir();
     gecmisiGoster();
 

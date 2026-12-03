@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!tbody) return;
 
-    // Verileri oku
+    
     function hatalariOku() {
         try {
             const veriler = JSON.parse(localStorage.getItem("hatalar") || "[]");
@@ -26,17 +26,16 @@ document.addEventListener("DOMContentLoaded", function () {
     let hatalar = hatalariOku();
     let duzenlenenID = null;
 
-    // Verileri kaydet
+  
     function kaydet() {
         localStorage.setItem("hatalar", JSON.stringify(hatalar));
     }
 
-    // Türkçe karakterleri koruyarak küçük harfe çevir
+  
     function normalleştir(deger) {
         return String(deger ?? "").toLocaleLowerCase("tr-TR");
     }
 
-    // Tarihi düzenle
     function tarihiGoster(tarih) {
         if (!tarih) return "-";
 
@@ -50,7 +49,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return metin;
     }
 
-    // Etiket sınıflarını belirle
+  
     function etiketSinifi(deger) {
         const metin = normalleştir(deger);
 
@@ -67,7 +66,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return siniflar[metin] || "";
     }
 
-    // Tablo hücresi oluştur
+    
     function hucreEkle(satir, deger, tur = "") {
         const hucre = document.createElement("td");
 
@@ -83,7 +82,6 @@ document.addEventListener("DOMContentLoaded", function () {
         satir.appendChild(hucre);
     }
 
-    // Tabloyu oluştur
     function tabloyuGoster() {
         tbody.innerHTML = "";
 
@@ -122,7 +120,7 @@ document.addEventListener("DOMContentLoaded", function () {
         filtrele();
     }
 
-    // Arama ve filtreleme
+   
     function filtrele() {
         const aranan = normalleştir(aramaKutusu?.value.trim() || "");
         const secilenOncelik = oncelikFiltresi?.value || "tum";
@@ -165,19 +163,18 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Detay alanlarını güncelle
+    
     function alanYaz(id, metin) {
         const alan = document.getElementById(id);
         if (alan) alan.textContent = metin;
     }
 
-    // Panel kapat
+    
     function panelleriKapat() {
         if (hataDetayi) hataDetayi.style.display = "none";
         if (hataDuzenleme) hataDuzenleme.style.display = "none";
     }
 
-    // Arama ve filtre olayları
     if (aramaKutusu) {
         aramaKutusu.addEventListener("input", filtrele);
     }
@@ -186,7 +183,7 @@ document.addEventListener("DOMContentLoaded", function () {
         oncelikFiltresi.addEventListener("change", filtrele);
     }
 
-    // Tablo işlemleri
+    
     tbody.addEventListener("click", function (event) {
 
         const buton = event.target.closest("button");
@@ -200,7 +197,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!hata) return;
 
-        // DETAY
+      
         if (buton.classList.contains("detay-baglantisi")) {
 
             alanYaz("detayBaslik", `Hata Başlığı: ${hata.baslik || "-"}`);
@@ -222,7 +219,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
 
-        // DÜZENLE
+     
         if (buton.classList.contains("duzenle-butonu")) {
 
             duzenlenenID = hata.id;
@@ -250,7 +247,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
 
-        // SİL
+      
         if (buton.classList.contains("sil-butonu")) {
 
             const onay = confirm(
@@ -271,7 +268,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // DÜZENLEMEYİ KAYDET
     if (kaydetButonu) {
         kaydetButonu.addEventListener("click", function () {
 
@@ -309,7 +305,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // İlk açılış
+   
     tabloyuGoster();
 
 });
